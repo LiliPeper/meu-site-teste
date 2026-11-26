@@ -1,0 +1,18 @@
+<!--1. contador de caracteres-->
+
+<textarea id="texto" maxlength="200" rows="4" cols="40"></textarea>
+<p id="contador">0 / 200 caracteres</p>
+
+<script>
+  const texto = document.getElementById('texto');
+  const contador = document.getElementById('contador');
+  const limite = Number(texto.getAttribute('maxlength')) || 200;
+
+  function atualizarContador() {
+    const atual = texto.value.length;
+    contador.textContent = `${atual} / ${limite} caracteres`;
+  }
+
+  texto.addEventListener('input', atualizarContador);
+  atualizarContador();
+</script>
